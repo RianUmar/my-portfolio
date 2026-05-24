@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   ArrowUpRight, 
   ExternalLink, 
@@ -10,7 +10,9 @@ import {
   Sparkles,
   X,
   Settings,
-  BookOpen
+  BookOpen,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 interface ProjectType {
@@ -20,7 +22,7 @@ interface ProjectType {
   detailedInfo: string;
   tags: string[];
   icon: React.ReactNode;
-  image: string;
+  images: string[];
   specs: {
     ide: string;
     languages: string;
@@ -32,21 +34,30 @@ interface ProjectType {
 
 export default function Projects() {
   const [activeProjectIdx, setActiveProjectIdx] = useState<number | null>(null);
+  const [cardImageIndexes, setCardImageIndexes] = useState<Record<number, number>>({});
+  const [modalImageIdx, setModalImageIdx] = useState<number>(0);
+  const [hoveredCardIdx, setHoveredCardIdx] = useState<number | null>(null);
+  const [isModalHovered, setIsModalHovered] = useState<boolean>(false);
 
   const projectList: ProjectType[] = [
     {
-      title: "Autonomous Robotis Rover Control",
-      category: "Robotics & IoT Engineering",
-      description: "A 7-DOF autonomous rover telemetry and motion control network designed in Fusion360. Operated using Robotis IDE & Arduino IDE, transmitting microsecond coordination joint angles.",
-      detailedInfo: "This project features a fully functional autonomous robotic telemetry and mechanical assembly modelled in Fusion360. Programmed with customized, highly efficient C++ libraries uploaded to Arduino microcontrollers, the system communicates over a custom serialized telemetry stream, plotting joint positions, torque loads, and coordinates in real-time.",
-      tags: ["C++", "Arduino IDE", "Robotis IDE", "Fusion360"],
+      title: "TADULAKO",
+      category: "Internet Of Things & Robotics",
+      description: "TADULAKO (Teknologi adaptif dalam upaya lindungi agrikultur kota Palu) is an appropriate technology tool that functions as an IoT-based automatic insect trap and pest repellent system that is fully powered by solar energy.",
+      detailedInfo: "TADULAKO (Teknologi Adaptif dalam Upaya Melindungi Agrikultur Kota) is an innovative cyber-physical system based on the Internet of Things (IoT) and robotics designed as an appropriate technology (TTG) solution to address challenges in the modern agricultural sector. The main focus of this intelligent system is to automate agricultural crop protection through the integration of smart insect traps and mechanical pest repellents in real-time. Developed independently and sustainably, the entire operation of this device utilizes a renewable electricity system that is fully powered by solar panels, making it a reliable solution for implementation in land areas with minimal access to conventional electricity networks.",
+      tags: ["C++", "Arduino IDE", "Fusion360"],
       icon: <Cpu className="h-5 w-5 text-neon-cyan" />,
-      image: "/images/project_robotics.png",
+      images: [
+        "/images/project_ttg/1.jpg",
+        "/images/project_ttg/2.jpg",
+        "/images/project_ttg/3.jpg",
+ 
+      ],
       specs: {
-        ide: "Arduino IDE, Robotis IDE, Fusion360",
-        languages: "C / C++ (Embedded Firmware)",
-        framework: "Dynamix Control Library",
-        focus: "Hardware Integration, Telemetry"
+        ide: "Arduino IDE, Fusion360",
+        languages: "C++",
+        framework: "Arduino IDE",
+        focus: "Internet of Things, Robotics, Embedded Systems"
       },
       link: "#",
     },
@@ -57,7 +68,11 @@ export default function Projects() {
       detailedInfo: "A state-of-the-art computer vision pipeline utilizing YOLOv8 and Roboflow. By annotating, augmenting, and training over 10,000 custom frames, the model yields a mean average precision (mAP) of 94.2%. It runs seamlessly on edge hardware, tracking object matrices, bounding coordinates, and outputting instantaneous logs via high-speed OpenCV overlays.",
       tags: ["Python", "YOLOv8", "Roboflow", "OpenCV"],
       icon: <Sparkles className="h-5 w-5 text-pink-500" />,
-      image: "/images/project_yolo.png",
+      images: [
+        "/images/project_yolo.png",
+        "/images/project_laravel.png",
+        "/images/project_robotics.png"
+      ],
       specs: {
         ide: "VS Code, Roboflow Studio",
         languages: "Python (ML Architecture)",
@@ -73,7 +88,11 @@ export default function Projects() {
       detailedInfo: "A highly secure business management portal engineered on Laravel, PHP, and MySQL. Implements solid MVC architecture, modular middleware security authentications, relational database indexing, and a glassmorphic dashboard interface complete with dynamic chart utilities and sleek vector states.",
       tags: ["PHP", "Laravel", "MySQL", "HTML/CSS"],
       icon: <Layers className="h-5 w-5 text-electric-blue" />,
-      image: "/images/project_laravel.png",
+      images: [
+        "/images/project_laravel.png",
+        "/images/project_robotics.png",
+        "/images/project_yolo.png"
+      ],
       specs: {
         ide: "PHPStorm, VS Code",
         languages: "PHP, SQL, HTML, CSS",
@@ -83,6 +102,65 @@ export default function Projects() {
       link: "#",
     }
   ];
+
+  // Auto-slide effect for project cards
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCardImageIndexes(prev => {
+        const nextState = { ...prev };
+        projectList.forEach((project, idx) => {
+          // Only auto-slide if the card is NOT currently hovered
+          if (hoveredCardIdx !== idx && project.images.length > 1) {
+            const currentIdx = prev[idx] || 0;
+            nextState[idx] = (currentIdx + 1) % project.images.length;
+          }
+        });
+        return nextState;
+      });
+    }, 3500); // changes every 3.5 seconds
+
+    return () => clearInterval(timer);
+  }, [hoveredCardIdx, projectList]);
+
+  // Auto-slide effect for the active modal project
+  useEffect(() => {
+    if (activeProjectIdx === null) return;
+    const maxImages = projectList[activeProjectIdx].images.length;
+    if (maxImages <= 1) return;
+
+    const timer = setInterval(() => {
+      // Only auto-slide if the modal header banner is not hovered
+      if (!isModalHovered) {
+        setModalImageIdx(prev => (prev + 1) % maxImages);
+      }
+    }, 4000); // 4 seconds for modal
+
+    return () => clearInterval(timer);
+  }, [activeProjectIdx, isModalHovered, projectList]);
+
+  const nextImage = (pIdx: number, maxImages: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCardImageIndexes(prev => ({
+      ...prev,
+      [pIdx]: ((prev[pIdx] || 0) + 1) % maxImages
+    }));
+  };
+
+  const prevImage = (pIdx: number, maxImages: number, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCardImageIndexes(prev => ({
+      ...prev,
+      [pIdx]: ((prev[pIdx] || 0) - 1 + maxImages) % maxImages
+    }));
+  };
+
+  const nextModalImage = (maxImages: number) => {
+    setModalImageIdx(prev => (prev + 1) % maxImages);
+  };
+
+  const prevModalImage = (maxImages: number) => {
+    setModalImageIdx(prev => (prev - 1 + maxImages) % maxImages);
+  };
 
   return (
     <section id="projects" className="relative py-28 overflow-hidden">
@@ -113,16 +191,71 @@ export default function Projects() {
           {projectList.map((project, index) => (
             <div
               key={index}
+              onMouseEnter={() => setHoveredCardIdx(index)}
+              onMouseLeave={() => setHoveredCardIdx(null)}
               className="glassmorphism-card rounded-3xl relative flex flex-col md:flex-row overflow-hidden group w-full border border-white/5"
             >
-              {/* Cover Image (Left column on desktop, absolute fit to fill height) */}
-              <div className="relative w-full md:w-2/5 h-56 sm:h-72 md:h-auto overflow-hidden border-b md:border-b-0 md:border-r border-white/5">
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-all duration-500 md:absolute md:inset-0" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#030712] via-transparent to-transparent"></div>
+              {/* Cover Image Carousel (Left column on desktop) */}
+              <div className="relative w-full md:w-2/5 h-56 sm:h-72 md:h-auto min-h-[240px] overflow-hidden border-b md:border-b-0 md:border-r border-white/5 select-none">
+                {project.images.map((imgUrl, imgIdx) => {
+                  const isActive = imgIdx === (cardImageIndexes[index] || 0);
+                  return (
+                    <img 
+                      key={imgIdx}
+                      src={imgUrl} 
+                      alt={`${project.title} - view ${imgIdx + 1}`}
+                      className={`w-full h-full object-cover transition-all duration-700 ease-in-out md:absolute md:inset-0 ${
+                        isActive 
+                          ? "opacity-100 scale-100 pointer-events-auto" 
+                          : "opacity-0 scale-105 pointer-events-none"
+                      }`} 
+                    />
+                  );
+                })}
+                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#030712] via-transparent to-transparent pointer-events-none z-10"></div>
+
+                {/* Carousel Controls */}
+                {project.images.length > 1 && (
+                  <>
+                    <button
+                      onClick={(e) => prevImage(index, project.images.length, e)}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full glassmorphism text-zinc-300 hover:text-white border border-white/10 hover:border-neon-cyan/40 hover:shadow-[0_0_10px_rgba(0,210,255,0.2)] opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer"
+                      aria-label="Previous Image"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+
+                    <button
+                      onClick={(e) => nextImage(index, project.images.length, e)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-1.5 rounded-full glassmorphism text-zinc-300 hover:text-white border border-white/10 hover:border-neon-cyan/40 hover:shadow-[0_0_10px_rgba(0,210,255,0.2)] opacity-0 group-hover:opacity-100 transition-all duration-300 cursor-pointer"
+                      aria-label="Next Image"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+
+                    {/* Dot Indicators */}
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+                      {project.images.map((_, imgIdx) => {
+                        const isActive = imgIdx === (cardImageIndexes[index] || 0);
+                        return (
+                          <button
+                            key={imgIdx}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCardImageIndexes(prev => ({ ...prev, [index]: imgIdx }));
+                            }}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                              isActive 
+                                ? "w-4 bg-neon-cyan" 
+                                : "w-1.5 bg-white/30 hover:bg-white/50"
+                            }`}
+                            aria-label={`Go to slide ${imgIdx + 1}`}
+                          />
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Body (Right column on desktop) */}
@@ -167,7 +300,10 @@ export default function Projects() {
 
                   {/* Explore Details Action button */}
                   <button
-                    onClick={() => setActiveProjectIdx(index)}
+                    onClick={() => {
+                      setActiveProjectIdx(index);
+                      setModalImageIdx(0);
+                    }}
                     className="inline-flex items-center text-xs font-bold tracking-wider text-zinc-400 group-hover:text-white transition-colors duration-300 uppercase gap-1.5 cursor-pointer bg-white/5 hover:bg-neon-cyan/10 border border-white/5 hover:border-neon-cyan/35 px-4 py-2 rounded-full"
                   >
                     Explore details
@@ -186,26 +322,80 @@ export default function Projects() {
           {/* Scrollable Container */}
           <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl glassmorphism border border-white/10 shadow-[0_0_50px_rgba(0,210,255,0.2)] animate-scale-in text-zinc-100 scrollbar-thin">
             
-            {/* Image Header banner */}
-            <div className="relative h-60 sm:h-80 w-full">
-              <img 
-                src={projectList[activeProjectIdx].image} 
-                alt={projectList[activeProjectIdx].title} 
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+            {/* Image Header banner Carousel */}
+            <div 
+              onMouseEnter={() => setIsModalHovered(true)}
+              onMouseLeave={() => setIsModalHovered(false)}
+              className="relative h-60 sm:h-80 w-full overflow-hidden select-none"
+            >
+              {projectList[activeProjectIdx].images.map((imgUrl, imgIdx) => {
+                const isActive = imgIdx === modalImageIdx;
+                return (
+                  <img 
+                    key={imgIdx}
+                    src={imgUrl} 
+                    alt={`${projectList[activeProjectIdx].title} - view ${imgIdx + 1}`} 
+                    className={`w-full h-full object-cover transition-all duration-700 ease-in-out absolute inset-0 ${
+                      isActive 
+                        ? "opacity-100 scale-100 pointer-events-auto" 
+                        : "opacity-0 scale-105 pointer-events-none"
+                    }`}
+                  />
+                );
+              })}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent pointer-events-none z-10"></div>
               
+              {/* Modal Slider Controls */}
+              {projectList[activeProjectIdx].images.length > 1 && (
+                <>
+                  <button
+                    onClick={() => prevModalImage(projectList[activeProjectIdx].images.length)}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full backdrop-blur-md bg-slate-950/60 border border-white/10 text-zinc-400 hover:text-white hover:border-neon-cyan/40 hover:shadow-[0_0_10px_rgba(0,210,255,0.3)] transition-all duration-300 cursor-pointer"
+                    aria-label="Previous Image"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+
+                  <button
+                    onClick={() => nextModalImage(projectList[activeProjectIdx].images.length)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full backdrop-blur-md bg-slate-950/60 border border-white/10 text-zinc-400 hover:text-white hover:border-neon-cyan/40 hover:shadow-[0_0_10px_rgba(0,210,255,0.3)] transition-all duration-300 cursor-pointer"
+                    aria-label="Next Image"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+
+                  {/* Dot Indicators */}
+                  <div className="absolute bottom-6 right-6 z-20 flex gap-2">
+                    {projectList[activeProjectIdx].images.map((_, imgIdx) => {
+                      const isActive = imgIdx === modalImageIdx;
+                      return (
+                        <button
+                          key={imgIdx}
+                          onClick={() => setModalImageIdx(imgIdx)}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            isActive 
+                              ? "w-6 bg-neon-cyan" 
+                              : "w-2 bg-white/40 hover:bg-white/60"
+                          }`}
+                          aria-label={`Go to slide ${imgIdx + 1}`}
+                        />
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+
               {/* Close Button */}
               <button
                 onClick={() => setActiveProjectIdx(null)}
-                className="absolute top-6 right-6 p-2 rounded-full backdrop-blur-md bg-slate-950/60 border border-white/10 text-zinc-400 hover:text-white hover:border-neon-cyan/40 hover:shadow-[0_0_10px_rgba(0,210,255,0.3)] transition-all duration-300 cursor-pointer"
+                className="absolute top-6 right-6 p-2 rounded-full backdrop-blur-md bg-slate-950/60 border border-white/10 text-zinc-400 hover:text-white hover:border-neon-cyan/40 hover:shadow-[0_0_10px_rgba(0,210,255,0.3)] transition-all duration-300 cursor-pointer z-30"
                 aria-label="Close Modal"
               >
                 <X className="h-5 w-5" />
               </button>
 
               {/* Title & Category over image */}
-              <div className="absolute bottom-6 left-6 sm:left-8">
+              <div className="absolute bottom-6 left-6 sm:left-8 z-20">
                 <span className="px-3 py-1 rounded-full glassmorphism text-xs font-semibold tracking-wider text-neon-cyan uppercase">
                   {projectList[activeProjectIdx].category}
                 </span>
@@ -226,9 +416,6 @@ export default function Projects() {
                 </div>
                 <p className="text-zinc-300 leading-relaxed text-sm">
                   {projectList[activeProjectIdx].detailedInfo}
-                </p>
-                <p className="text-zinc-400 leading-relaxed text-sm">
-                  This work constitutes a cornerstone of my study portfolio, bridging algorithmic analysis taught in Tadulako University informatics modules with physical, modern product implementation.
                 </p>
               </div>
 
