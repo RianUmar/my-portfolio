@@ -44,7 +44,7 @@ export default function Contact() {
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
         </svg>
       ), 
-      href: "#", 
+      href: "https://www.instagram.com/iannumar", 
       name: "Instagram", 
       color: "hover:border-[#e1306c] hover:text-[#e1306c] hover:shadow-[0_0_15px_rgba(225,48,108,0.4)]" 
     },
@@ -54,7 +54,7 @@ export default function Contact() {
           <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
         </svg>
       ), 
-      href: "#", 
+      href: "https://www.facebook.com/rian.umar.587", 
       name: "Facebook", 
       color: "hover:border-[#1877f2] hover:text-[#1877f2] hover:shadow-[0_0_15px_rgba(24,119,242,0.4)]" 
     },
@@ -66,7 +66,7 @@ export default function Contact() {
           <circle cx="4" cy="4" r="2" />
         </svg>
       ), 
-      href: "#", 
+      href: "https://www.linkedin.com/in/ardiansyah-n-umar", 
       name: "LinkedIn", 
       color: "hover:border-[#0a66c2] hover:text-[#0a66c2] hover:shadow-[0_0_15px_rgba(10,102,194,0.4)]" 
     },
@@ -76,7 +76,7 @@ export default function Contact() {
           <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
         </svg>
       ), 
-      href: "#", 
+      href: "https://www.tiktok.com/@elcrush07", 
       name: "TikTok", 
       color: "hover:border-white hover:text-white hover:shadow-[0_0_15px_rgba(255,255,255,0.4)]" 
     },
@@ -87,7 +87,7 @@ export default function Contact() {
           <path d="M9 18c-4.51 2-5-2-7-2" />
         </svg>
       ), 
-      href: "#", 
+      href: "https://github.com/RianUmar", 
       name: "GitHub", 
       color: "hover:border-neon-cyan hover:text-neon-cyan hover:shadow-[0_0_15px_rgba(0,210,255,0.4)]" 
     },

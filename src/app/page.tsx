@@ -49,7 +49,7 @@ export default function Home() {
 
           {/* Copy info */}
           <p className="text-xs text-zinc-500 font-medium">
-            &copy; {new Date().getFullYear()} Rian. Designed with Premium Futuristic Dark Mode aesthetics. All Rights Reserved.
+            &copy; {new Date().getFullYear()} Rian Umar. All Rights Reserved.
           </p>
 
           {/* Action: Scroll back to top */}
