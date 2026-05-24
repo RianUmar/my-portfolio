@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #f3f4f6;
+  --electric-blue: #0052ff;
+  --neon-cyan: #00d2ff;
+  --royal-blue: #002280;
+}
+
+@theme {
+  --color-electric-blue: var(--electric-blue);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-royal-blue: var(--royal-blue);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 210, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 210, 255, 0.4);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Futuristic background structures */
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 210, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 210, 255, 0.02) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(0, 210, 255, 0.07) 1px, transparent 1px);
+}
+
+/* Premium Glassmorphism */
+.glassmorphism {
+  background: rgba(3, 7, 18, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 210, 255, 0.08);
+}
+
+.glassmorphism-card {
+  background: rgba(8, 14, 32, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glassmorphism-card:hover {
+  border-color: rgba(0, 210, 255, 0.35);
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Neon Glows */
+.neon-glow-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.neon-glow-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--electric-blue));
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.neon-glow-btn:hover::after {
+  opacity: 1;
+}
+
+.neon-glow-btn:hover {
+  box-shadow: 0 0 25px rgba(0, 210, 255, 0.6);
+  transform: scale(1.02);
+}
+
+/* Custom visual abstract animations */
+@keyframes wave-motion {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-15px) scaleY(1.05);
+  }
+}
+
+.animate-wave {
+  animation: wave-motion 8s ease-in-out infinite;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 25s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
