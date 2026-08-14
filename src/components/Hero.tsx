@@ -97,11 +97,6 @@ export default function Hero() {
                 {/* 5. Soft bottom gradient shadow */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-700 ease-out z-30"></div>
 
-                {/* 6. Glowing indicator text/icon inside the frame */}
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/90 border border-neon-cyan/30 text-[9px] font-mono tracking-widest text-neon-cyan uppercase shadow-lg opacity-80 group-hover:opacity-0 transition-opacity duration-500 ease-out z-40 flex items-center gap-1.5 backdrop-blur-sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-ping"></span>
-                  <span>Hover to Decrypt</span>
-                </div>
               </div>
             </div>
           </div>

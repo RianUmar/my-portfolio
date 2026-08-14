@@ -16,18 +16,50 @@ export default function Contact() {
     email: "",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     
     setStatus("sending");
-    setTimeout(() => {
-      setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 4000);
-    }, 1500);
+    setErrorMessage("");
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE";
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: "New Message from Ardiansyah N. Umar Portfolio",
+        }),
+      });
+
+      const result = await response.json();
+      if (response.status === 200 && result.success) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        setStatus("error");
+        setErrorMessage(result.message || "Failed to transmit message. Please verify your Access Key.");
+        setTimeout(() => setStatus("idle"), 5000);
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      setStatus("error");
+      setErrorMessage("Network transmission error. Please check your connection.");
+      setTimeout(() => setStatus("idle"), 5000);
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -254,7 +286,12 @@ export default function Contact() {
                   {status === "success" && (
                     <>
                       <CheckCircle className="h-4 w-4 text-slate-950" />
-                      <span>Message Received!</span>
+                      <span>Message Transmitted!</span>
+                    </>
+                  )}
+                  {status === "error" && (
+                    <>
+                      <span>Transmission Failed!</span>
                     </>
                   )}
                   {status === "idle" && (
@@ -264,6 +301,11 @@ export default function Contact() {
                     </>
                   )}
                 </button>
+                {status === "error" && (
+                  <p className="text-red-500 font-mono text-[11px] text-center mt-3 animate-pulse">
+                    Error: {errorMessage}
+                  </p>
+                )}
               </form>
 
               {/* Status Success Banner Popup */}

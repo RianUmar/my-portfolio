@@ -40,6 +40,26 @@ export default function Projects() {
   const [isModalHovered, setIsModalHovered] = useState<boolean>(false);
 
   const projectList: ProjectType[] = [
+      {
+      title: "PEBETA",
+      category: "Robotics & Machine Learnign",
+      description: "PEBETA, an autonomous 6-legged (hexapod) robotic platform designed for complex terrain navigation and real-time decision making.",
+      detailedInfo: "an autonomous 6-legged (hexapod) robotic platform designed for complex terrain navigation and real-time decision making. The system features a dual-controller architecture: an NVIDIA Jetson Nano running TensorRT-optimized deep learning models for high-speed edge AI inference and computer vision, coupled with an OpenCM 9.04 microcontroller managing multi-servo kinematics and dynamic gait control.",
+      tags: ["Robotics", "Arduino IDE", "Fusion360"],
+      icon: <Cpu className="h-5 w-5 text-neon-cyan" />,
+      images: [
+        "/images/FOTO_pebeta/1.png",
+        "/images/FOTO_pebeta/2.png",
+        "/images/FOTO_pebeta/3.png",
+      ],
+      specs: {
+        ide: "Robotis IDE, Visual Studio Code",
+        languages: "C++, Python",
+        framework: "Arduino IDE, Fusion360, Robotis +Manager",
+        focus: "Computer Vision, Machine Learning, Robotics, Embedded Systems"
+      },
+      link: "#",
+    },
     {
       title: "TADULAKO",
       category: "Internet Of Things & Robotics",
@@ -48,56 +68,58 @@ export default function Projects() {
       tags: ["C++", "Arduino IDE", "Fusion360"],
       icon: <Cpu className="h-5 w-5 text-neon-cyan" />,
       images: [
-        "/images/project_ttg/1.jpg",
-        "/images/project_ttg/2.jpg",
-        "/images/project_ttg/3.jpg",
+        "/images/Tadulako_TTG/1.jpeg",
+        "/images/Tadulako_TTG/2.jpeg",
+        "/images/Tadulako_TTG/3.jpeg",
  
       ],
       specs: {
-        ide: "Arduino IDE, Fusion360",
+        ide: "Arduino IDE",
         languages: "C++",
-        framework: "Arduino IDE",
+        framework: "Arduino IDE, Fusion360",
         focus: "Internet of Things, Robotics, Embedded Systems"
       },
       link: "#",
     },
     {
-      title: "AI Real-Time Object Detection Pipeline",
-      category: "Machine Learning & CV",
-      description: "Integrated YOLO computer vision models trained on custom Roboflow datasets. Capable of classifying multi-class objects with high accuracy at 60+ FPS.",
-      detailedInfo: "A state-of-the-art computer vision pipeline utilizing YOLOv8 and Roboflow. By annotating, augmenting, and training over 10,000 custom frames, the model yields a mean average precision (mAP) of 94.2%. It runs seamlessly on edge hardware, tracking object matrices, bounding coordinates, and outputting instantaneous logs via high-speed OpenCV overlays.",
-      tags: ["Python", "YOLOv8", "Roboflow", "OpenCV"],
+      title: "TaniCerdas",
+      category: "Machine Learning & Web Application",
+      description: "TaniCerdas is a web-based platform designed to support the digitalization of the agricultural sector. This platform integrates an information center, interactive educational modules for farmers, and superior features in the form of an AI Scanner to instantly detect plant diseases through leaf photos.",
+      detailedInfo: "TaniCerdas is an innovative web-based platform designed to support the digitalization of the agricultural sector and assist modern farmers in mitigating the risk of crop failure. This platform integrates an agricultural information center, interactive educational modules, and superior features in the form of an AI Scanner to detect plant diseases instantly and accurately only through uploading leaf photos. By combining the power of modern web frameworks and Artificial Intelligence (AI) technology, TaniCerdas is here as an appropriate technology solution that bridges the information gap among farmers.",
+      tags: ["Python", "Laravel", "MySQL", "Tailwind CSS"],
       icon: <Sparkles className="h-5 w-5 text-pink-500" />,
       images: [
-        "/images/project_yolo.png",
-        "/images/project_laravel.png",
-        "/images/project_robotics.png"
+        "/images/tanicerdas/1.png",
+        "/images/tanicerdas/2.png",
+        "/images/tanicerdas/3.png",
+        "/images/tanicerdas/4.png"
       ],
       specs: {
-        ide: "VS Code, Roboflow Studio",
-        languages: "Python (ML Architecture)",
-        framework: "Ultralytics YOLO, PyTorch",
-        focus: "Computer Vision, Model Optimization"
+        ide: "VS Code",
+        languages: "PHP, Python",
+        framework: "Laravel, Flask",
+        focus: "Web Application, Computer Vision, Machine Learning"
       },
       link: "#",
     },
     {
-      title: "Laravel Enterprise Analytics Platform",
-      category: "Software & Web Architecture",
-      description: "A full-scale secure administrative dashboard built on Laravel. Features HSL-themed custom layouts, microservice API bindings, and relational MySQL optimizations.",
-      detailedInfo: "A highly secure business management portal engineered on Laravel, PHP, and MySQL. Implements solid MVC architecture, modular middleware security authentications, relational database indexing, and a glassmorphic dashboard interface complete with dynamic chart utilities and sleek vector states.",
-      tags: ["PHP", "Laravel", "MySQL", "HTML/CSS"],
+      title: "NotesApp",
+      category: "Mobile App",
+      description: "Notesapp is a mobile application designed to provide users with a secure and efficient platform for managing their notes and tasks. Built using the Flutter framework.",
+      detailedInfo: "NotesApp is an Android and iOS based mobile application designed as a lightweight, intuitive and responsive digital record management platform. This application was built using the Flutter SDK and the Dart programming language. This application uses Supabase as the main Backend-as-a-Service (BaaS). All record data is stored in Supabase's PostgreSQL database and accessed dynamically using the Supabase API Client for Flutter, enabling fast, secure, and efficient data synchronization.",
+      tags: ["Flutter", "Dart", "SupaBase", "API Integration"],
       icon: <Layers className="h-5 w-5 text-electric-blue" />,
       images: [
-        "/images/project_laravel.png",
-        "/images/project_robotics.png",
-        "/images/project_yolo.png"
+        "/images/notesapp/1.png",
+        "/images/notesapp/2.png",
+        "/images/notesapp/3.png",
+        "/images/notesapp/4.png"
       ],
       specs: {
-        ide: "PHPStorm, VS Code",
-        languages: "PHP, SQL, HTML, CSS",
-        framework: "Laravel 11, Tailwind v4",
-        focus: "Web Engineering, Database Design"
+        ide: "VS Code",
+        languages: "Dart",
+        framework: "Flutter",
+        focus: "Mobile Application"
       },
       link: "#",
     }
