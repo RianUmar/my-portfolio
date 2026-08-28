@@ -163,10 +163,6 @@ export default function TechStack() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8">
         {/* Title */}
         <div className="flex flex-col items-center text-center mb-16">
-          <div className="flex items-center space-x-2 px-3 py-1 rounded-full glassmorphism text-xs font-semibold tracking-widest text-neon-cyan uppercase mb-4">
-            <Sparkles className="h-3 w-3" />
-            <span>Technical Ecosystem</span>
-          </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
             Tools & {" "}
             <span className="font-serif italic font-normal bg-gradient-to-r from-neon-cyan to-electric-blue bg-clip-text text-transparent">
